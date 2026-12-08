@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constitution Study Guide</title>
+<meta name="claude:search" content="An 8th-grade study guide for a U.S. Constitution history test, written in simple words. It covers the Articles of Confederation, Shays' Rebellion, the Constitutional Convention and its compromises, Articles I to VII, the ratification debate, the amendment process, the Bill of Rights in depth, all 27 amendments, and how the Constitution answered the Declaration's complaints. It has a random-order amendment quiz and a large graded practice test, set in red, white and blue with Caslon-style headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE: a friendly, clear teacher's handout for an 8th grader; simple words, full facts.
+   IDEA: a printed civics workbook with the Constitution's columns on the cover.
+   PICTURE: a drawn temple of government: three columns (the branches) on a "We the People" base.
+   COLOUR and TYPE: white ground, federal blue fields, flag red accent; Libre Caslon (the Declaration's lettering) + Source Sans 3.
+   LAYOUT: blue cover band with picture, section link row, then full-width study bands, quiz, and final test. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#15192b,#e9edf6);--mute:light-dark(#4c5470,#a7b0c8);
+--blue:light-dark(#1d3f8f,#2a4fa6);--blue2:light-dark(#e9eefb,#16203a);--red:light-dark(#c3122c,#ff5a6e);--line:light-dark(#d6dced,#2a3553);
+--card:light-dark(#f6f8fd,#121b30);--ok:light-dark(#11743f,#4bd08a);--okbg:light-dark(#e5f6ec,#123222);--bad:light-dark(#b0102a,#ff7486);--badbg:light-dark(#fde8eb,#3a1520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.2vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;margin-top:1.4em}
+p{margin:.5em 0 .9em;max-width:72ch}ul{padding-inline-start:1.2em;margin:.4em 0 1em}li{margin:.25em 0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--blue2)}
+.cover{background:var(--blue);color:#fff}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.cover p{font-size:19px;color:#e4eaff}
+.cover svg{width:100%;height:auto;max-height:380px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:4px 12px;border-radius:4px;font-size:15px;margin-bottom:14px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1290px;margin:0 auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:6px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--blue2);color:var(--blue)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.alt .card{background:var(--bg)}
+.card h3{margin-top:0}
+.kicker{color:var(--red);font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:18px 0}
+.fact{border-top:4px solid var(--red);padding:10px 2px}.fact b{display:block;font-family:"Libre Caslon Text",serif;font-size:22px}
+.fact span{color:var(--mute)}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;background:var(--bg)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--blue);color:#fff;font-weight:700}
+.note{border-left:4px solid var(--red);padding:8px 14px;background:var(--card);margin:14px 0;max-width:80ch}
+.amd{display:flex;flex-direction:column}
+.num{font-family:"Libre Caslon Text",serif;font-size:30px;color:var(--red);line-height:1}
+.yr{color:var(--mute);font-size:14px;font-weight:600}
+.bor{border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;background:var(--bg)}
+.bor header{display:flex;gap:16px;align-items:center;background:var(--blue);color:#fff;padding:14px 20px}
+.bor header .num{color:#fff;font-size:40px}.bor header h3{margin:0;color:#fff}
+.bor .in{padding:6px 20px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:4px 28px}
+.bor h4{margin:12px 0 2px;color:var(--red);font-size:16px}
+button,select{font:inherit;min-height:44px;border-radius:8px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{background:var(--blue);color:#fff;border:0;padding:10px 20px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+:root:not([data-theme=light]) .btn.ghost{color:light-dark(var(--blue),#9fb6ff);border-color:light-dark(var(--blue),#9fb6ff)}
+select{padding:8px 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.quiz{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px);max-width:860px}
+.qmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.qtext{font-size:20px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:12px 16px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.fb{margin-top:14px;font-weight:600}.fb.good{color:var(--ok)}.fb.no{color:var(--bad)}
+.tq{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0;background:var(--bg)}
+.tq legend{font-weight:700;padding:0 6px}
+.tq label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:6px;cursor:pointer;min-height:44px}
+.tq label:hover{background:var(--card)}
+.tq input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue)}
+.tq.got{border-color:var(--ok);border-width:2px}.tq.miss{border-color:var(--bad);border-width:2px}
+.tq label.ans{background:var(--okbg)}.tq label.pick{background:var(--badbg)}
+.exp{margin:8px 0 0;padding:8px 12px;background:var(--card);border-radius:6px;font-size:16px}
+.score{position:relative;background:var(--blue);color:#fff;border-radius:12px;padding:20px 24px;margin:18px 0}
+.score b{font-family:"Libre Caslon Text",serif;font-size:clamp(34px,6vw,52px);display:block;line-height:1.1}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 20px;margin-top:10px;font-size:15px}
+.small{font-size:14px;color:var(--mute)}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+@media(max-width:600px){.cover .wrap{grid-template-columns:1fr}.cover svg{max-height:260px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--blue)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band cover">
+ <div class="wrap">
+  <div>
+   <span class="tag">8th Grade History · Test Prep</span>
+   <h1>The U.S. Constitution, made simple</h1>
+   <p>Everything for your test in one place: the Articles of Confederation, the Constitutional Convention, the seven Articles, ratification, how amendments work, the Bill of Rights, all 27 amendments, and how the Constitution fixed the Declaration's complaints.</p>
+   <p>Read each section, then try the <a href="#quiz" style="color:#fff;font-weight:700">amendment quiz</a> and the <a href="#test" style="color:#fff;font-weight:700">big practice test</a> at the end.</p>
+  </div>
+  <svg viewBox="0 0 400 330" role="img" aria-label="A building with three columns labelled Legislative, Executive and Judicial standing on a base that says We the People">
+   <defs><linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#cfd9f5"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#b7c5ec"/></linearGradient>
+   <g id="c"><rect x="-26" y="0" width="52" height="16" fill="#e8eeff"/><rect x="-20" y="16" width="40" height="150" fill="url(#col)"/><path d="M-10 20v142M0 20v142M10 20v142" stroke="#9fb0de" stroke-width="2"/><rect x="-26" y="166" width="52" height="14" fill="#e8eeff"/></g></defs>
+   <ellipse cx="200" cy="318" rx="180" ry="10" fill="#0d2560" opacity=".5"/>
+   <path d="M30 92 L200 18 L370 92 Z" fill="#ffffff"/><path d="M200 18 L370 92 H200Z" fill="#d6e0fb"/>
+   <circle cx="200" cy="66" r="14" fill="#c3122c"/><path d="M200 56l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z" fill="#fff"/>
+   <rect x="38" y="92" width="324" height="16" fill="#e8eeff"/>
+   <use href="#c" x="92" y="108"/><use href="#c" x="200" y="108"/><use href="#c" x="308" y="108"/>
+   <rect x="22" y="288" width="356" height="24" fill="#ffffff"/><rect x="36" y="270" width="328" height="20" fill="#e8eeff"/>
+   <text x="200" y="306" text-anchor="middle" font-family="Libre Caslon Text,Georgia,serif" font-style="italic" font-size="17" fill="#1d3f8f">We the People</text>
+   <g font-family="Source Sans 3,sans-serif" font-size="12" font-weight="700" fill="#1d3f8f" text-anchor="middle">
+    <text x="92" y="104">Art. I · Congress</text><text x="200" y="104">Art. II · President</text><text x="308" y="104">Art. III · Courts</text></g>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#articles">Articles of Confederation</a><a href="#convention">Convention</a><a href="#structure">Structure</a><a href="#ratification">Ratification</a><a href="#process">Amendment Process</a><a href="#bor">Bill of Rights</a><a href="#amendments">All 27 Amendments</a><a href="#declaration">Declaration → Constitution</a><a href="#quiz">Amendment Quiz</a><a href="#test">Final Test</a>
+</div></nav>
+
+<main>
+<!-- ARTICLES OF CONFEDERATION -->
+<section class="band" id="articles"><div class="wrap">
+ <h2>The Articles of Confederation</h2>
+ <p>The Articles of Confederation were America's <b>first plan of government</b>, used before the Constitution. After fighting a war against a powerful king, Americans were afraid of a strong central government, so they made the national government <b>very weak</b> on purpose and left most power with the states. The Articles called the country a "<b>firm league of friendship</b>" between 13 states.</p>
+ <div class="facts">
+  <div class="fact"><b>John Dickinson</b><span>led the committee that wrote them (1776)</span></div>
+  <div class="fact"><b>1777</b><span>approved by the Second Continental Congress</span></div>
+  <div class="fact"><b>1781</b><span>ratified by all 13 states and put into effect (Maryland was last)</span></div>
+  <div class="fact"><b>1781–1789</b><span>years they were the plan of government</span></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>Features (how it worked)</h3><ul>
+   <li><b>One branch only:</b> a one-house (unicameral) Congress.</li>
+   <li><b>No President</b> (no executive) to enforce laws.</li>
+   <li><b>No national courts</b> to settle disagreements.</li>
+   <li><b>Each state had 1 vote</b> in Congress, no matter how big it was.</li>
+   <li><b>9 of 13 states</b> had to agree to pass important laws.</li>
+   <li><b>All 13 states</b> had to agree to change (amend) the Articles.</li>
+   <li>Congress <i>could</i>: declare war, make treaties and peace, borrow money, run a post office, deal with Native American nations, and coin money.</li>
+   <li>States kept their own power, freedom, and independence.</li>
+  </ul></div>
+  <div class="card"><h3>Weaknesses (what went wrong)</h3><ul>
+   <li><b>Could not tax.</b> Congress could only <i>ask</i> states for money, and states often said no. The government couldn't pay its war debts or soldiers.</li>
+   <li><b>Could not regulate trade</b> between states or with other countries. States taxed each other's goods and argued.</li>
+   <li><b>No national army.</b> It had to depend on state militias.</li>
+   <li><b>No executive</b> to enforce laws and <b>no courts</b> to settle fights between states.</li>
+   <li><b>No common money.</b> Each state could print its own, so money was confusing and often worthless.</li>
+   <li><b>Laws were very hard to pass</b> (9 of 13) and the Articles were nearly <b>impossible to change</b> (13 of 13).</li>
+   <li>Big states were unhappy that tiny states had the same vote.</li>
+  </ul></div>
+  <div class="card"><h3>One big success</h3><p>The <b>Land Ordinance of 1785</b> and the <b>Northwest Ordinance of 1787</b> set up an orderly way to divide western land and turn territories into new states, equal to the original 13. The Northwest Ordinance also banned slavery in the Northwest Territory and supported public education.</p></div>
+ </div>
+
+ <h3 style="font-size:26px">Shays' Rebellion (1786–1787)</h3>
+ <div class="grid">
+  <div class="card"><h3>What happened</h3>
+   <p><b>Where:</b> western Massachusetts. <b>Who:</b> Daniel Shays, a Revolutionary War veteran, led about 1,000–4,000 angry farmers.</p>
+   <p><b>Why:</b> After the war, farmers were deep in debt. Massachusetts raised taxes and demanded payment in gold or silver coin, which farmers didn't have. Courts were taking away their farms, and some farmers were thrown in debtors' prison.</p>
+   <p><b>What they did:</b> The rebels shut down courts so farms couldn't be taken. In January 1787 they marched on the <b>federal arsenal (weapons storehouse) at Springfield</b>.</p>
+   <p><b>How it ended:</b> The national government had no army and no money to stop it. Massachusetts had to use a state militia <b>paid for by rich merchants</b>, led by General Benjamin Lincoln, to end the rebellion.</p>
+  </div>
+  <div class="card"><h3>What weaknesses it exposed</h3><ul>
+   <li>The national government <b>could not keep order</b> or protect property.</li>
+   <li>It had <b>no national army</b> to stop the rebels.</li>
+   <li>It had <b>no power to tax</b>, so it had no money to pay soldiers.</li>
+   <li>The country's <b>money and debt problems</b> were out of control.</li>
+  </ul>
+  <p><b>Why it matters:</b> Shays' Rebellion scared leaders like George Washington, who worried the country could fall apart. It convinced many people the Articles had to be fixed, and helped lead to the <b>Constitutional Convention in 1787</b>.</p></div>
+ </div>
+</div></section>
+
+<!-- CONVENTION -->
+<section class="band alt" id="convention"><div class="wrap">
+ <h2>The Constitutional Convention</h2>
+ <div class="facts">
+  <div class="fact"><b>When</b><span>May 25 – September 17, 1787 (a hot summer)</span></div>
+  <div class="fact"><b>Where</b><span>Pennsylvania State House (Independence Hall), Philadelphia</span></div>
+  <div class="fact"><b>Who</b><span>55 delegates from 12 states (Rhode Island refused to come)</span></div>
+  <div class="fact"><b>Why</b><span>To fix (revise) the Articles. Instead, they wrote a brand-new Constitution.</span></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>Key people</h3><ul>
+   <li><b>George Washington</b> – chosen president (leader) of the convention.</li>
+   <li><b>James Madison</b> – "Father of the Constitution." Wrote the Virginia Plan and took detailed notes.</li>
+   <li><b>Benjamin Franklin</b> – oldest delegate (81); helped calm arguments.</li>
+   <li><b>Alexander Hamilton</b> – wanted a very strong national government.</li>
+   <li><b>Roger Sherman</b> – proposed the Great Compromise.</li>
+   <li><b>Gouverneur Morris</b> – wrote the final wording, including the Preamble ("We the People").</li>
+   <li><b>Missing:</b> Thomas Jefferson and John Adams were in Europe. Patrick Henry refused to go ("I smelt a rat").</li>
+  </ul></div>
+  <div class="card"><h3>Good to know</h3><ul>
+   <li>Meetings were <b>secret</b>. Windows were shut so people outside couldn't hear, even in the heat.</li>
+   <li>The delegates were mostly wealthy, educated men: lawyers, merchants and planters.</li>
+   <li><b>39 delegates signed</b> the Constitution on <b>September 17, 1787</b> (now called Constitution Day).</li>
+   <li>Big questions: How much power for the national government? How should states be represented? What about slavery?</li>
+  </ul></div>
+ </div>
+
+ <h3 style="font-size:26px">Virginia Plan vs. New Jersey Plan</h3>
+ <table class="stack">
+  <thead><tr><th>Question</th><th>Virginia Plan</th><th>New Jersey Plan</th></tr></thead>
+  <tbody>
+   <tr><td>Who wrote it</td><td>James Madison (presented by Edmund Randolph)</td><td>William Paterson</td></tr>
+   <tr><td>Favored</td><td><b>Large states</b> (more people = more power)</td><td><b>Small states</b> (equal power)</td></tr>
+   <tr><td>Congress</td><td><b>Two houses</b> (bicameral)</td><td><b>One house</b> (unicameral)</td></tr>
+   <tr><td>Representation</td><td><b>Based on population</b> in both houses</td><td><b>Equal</b>: one vote per state</td></tr>
+   <tr><td>Branches</td><td>Three branches; Congress picks the executive and judges</td><td>Three branches, with a group of executives instead of one</td></tr>
+   <tr><td>Big idea</td><td>Throw out the Articles and build a strong national government</td><td>Keep the Articles but improve them (give Congress the power to tax and regulate trade)</td></tr>
+  </tbody>
+ </table>
+
+ <div class="grid">
+  <div class="card"><h3><span class="kicker">The Great Compromise</span> (Connecticut Compromise)</h3>
+   <p><b>The issue:</b> Large states wanted representation by population. Small states wanted equal representation. The convention almost broke up over this.</p>
+   <p><b>The compromise:</b> Roger Sherman (and Oliver Ellsworth) of Connecticut proposed a <b>two-house Congress</b>, approved July 16, 1787:</p>
+   <ul><li><b>House of Representatives:</b> based on <b>population</b> (makes big states happy). Elected directly by the people.</li>
+   <li><b>Senate:</b> <b>2 senators per state</b>, equal (makes small states happy). Originally chosen by state legislatures.</li>
+   <li>Bills to raise money (taxes) must start in the House.</li></ul>
+  </div>
+  <div class="card"><h3><span class="kicker">The Three-Fifths Compromise</span></h3>
+   <p><b>The issue:</b> Should enslaved people be counted as part of a state's population? Southern states wanted them <b>counted for representation</b> (more seats in the House) but not for taxes. Northern states said if they couldn't vote, they shouldn't count for representation, but should count for taxes.</p>
+   <p><b>The compromise:</b> <b>3 out of every 5 enslaved people</b> would be counted for <b>both representation and taxes</b>.</p>
+   <p>This gave Southern states more power in the House. It was ended by the <b>13th Amendment</b> (1865, ended slavery) and the <b>14th Amendment</b> (1868, counts every whole person).</p>
+  </div>
+  <div class="card"><h3>Other deals worth knowing</h3><ul>
+   <li><b>Slave Trade Compromise:</b> Congress could not ban bringing in enslaved people from abroad until <b>1808</b>.</li>
+   <li><b>Commerce Compromise:</b> Congress could regulate trade, but could <b>not tax exports</b>.</li>
+   <li><b>Electoral College:</b> a compromise on how to choose the President (not by Congress alone, not directly by the people).</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<!-- STRUCTURE -->
+<section class="band" id="structure"><div class="wrap">
+ <h2>How the Constitution is built</h2>
+ <p>The Constitution has a <b>Preamble</b> (introduction), <b>7 Articles</b> (main parts), and <b>27 Amendments</b> (changes). The Preamble starts "<b>We the People</b>" and lists 6 goals: form a more perfect union, establish justice, ensure domestic peace (tranquility), provide for the common defense, promote the general welfare, and secure the blessings of liberty.</p>
+ <p>Big ideas built in: <b>separation of powers</b> (power split among 3 branches), <b>checks and balances</b> (each branch can limit the others), <b>federalism</b> (power shared between national and state governments), <b>popular sovereignty</b> (power comes from the people), and <b>limited government</b>.</p>
+ <div class="grid">
+  <div class="card"><span class="num">I</span><h3>Article I – Legislative (Congress): makes the laws</h3>
+   <p><b>House of Representatives:</b> 435 members, based on population; 2-year terms; must be 25+, a citizen for 7 years. Led by the Speaker of the House. Starts all tax (revenue) bills. Has the power to <b>impeach</b> (charge) officials.</p>
+   <p><b>Senate:</b> 100 members, 2 per state; 6-year terms; must be 30+, a citizen for 9 years. The Vice President is President of the Senate (votes only to break a tie). <b>Holds impeachment trials</b>, approves treaties (2/3 vote), and confirms the President's appointments.</p>
+   <p><b>Powers of Congress (Section 8):</b> collect taxes · borrow money · regulate trade between states and with other countries · coin money · set up post offices · declare war · raise and support an army and navy · make naturalization (citizenship) rules · create patents and copyrights · create lower federal courts · the <b>Necessary and Proper ("Elastic") Clause</b>: make any law needed to carry out its powers.</p>
+   <p><b>Limits:</b> can't suspend habeas corpus (except in rebellion/invasion), no bills of attainder, no ex post facto laws, no titles of nobility.</p>
+   <p><b>How a bill becomes law:</b> both houses pass it → President signs it, or vetoes it. Congress can <b>override a veto with 2/3 of both houses</b>.</p>
+  </div>
+  <div class="card"><span class="num">II</span><h3>Article II – Executive (President): carries out the laws</h3>
+   <p><b>Requirements:</b> at least 35 years old, a natural-born citizen, living in the U.S. for 14 years. <b>4-year term</b> (the 22nd Amendment later limited it to 2 terms). Chosen by the <b>Electoral College</b>.</p>
+   <p><b>Powers:</b></p><ul>
+   <li><b>Commander in Chief</b> of the army and navy</li>
+   <li>Make <b>treaties</b> (Senate must approve by 2/3)</li>
+   <li><b>Appoint</b> judges, ambassadors and Cabinet officers (Senate approves)</li>
+   <li>Grant <b>pardons</b> and reprieves (except in impeachment)</li>
+   <li>Give a <b>State of the Union</b> report to Congress</li>
+   <li>Make sure laws are "faithfully executed" (enforced)</li>
+   <li>Sign or <b>veto</b> bills; call Congress into special session</li></ul>
+   <p>The President, Vice President and officials can be <b>removed by impeachment</b> for "treason, bribery, or other high crimes and misdemeanors."</p>
+  </div>
+  <div class="card"><span class="num">III</span><h3>Article III – Judicial (Courts): interprets the laws</h3>
+   <ul><li>Creates the <b>Supreme Court</b>; lets Congress create lower federal courts.</li>
+   <li>Judges serve "during good behavior," which means <b>for life</b>, so they are free from political pressure.</li>
+   <li>Federal courts hear cases about the Constitution, federal laws, treaties, ambassadors, and disputes between states.</li>
+   <li>Trials for crimes are by <b>jury</b>, held in the state where the crime happened.</li>
+   <li>Defines <b>treason</b>: making war against the U.S. or helping its enemies. It needs 2 witnesses or a confession in court.</li>
+   <li><b>Judicial review</b> (the power to declare laws unconstitutional) isn't written here. It came from <b>Marbury v. Madison (1803)</b>.</li></ul>
+  </div>
+  <div class="card"><span class="num">IV</span><h3>Article IV – The States</h3><ul>
+   <li><b>Full Faith and Credit:</b> states must respect each other's laws and records (like marriages and court decisions).</li>
+   <li>Citizens of each state get the same basic rights in every state.</li>
+   <li><b>Extradition:</b> a criminal who flees to another state must be sent back.</li>
+   <li>Congress can <b>admit new states</b>.</li>
+   <li>The U.S. guarantees every state a <b>republican</b> (representative) government and protects states from invasion.</li></ul></div>
+  <div class="card"><span class="num">V</span><h3>Article V – Amending</h3><p>Explains how to <b>change the Constitution</b> (amendments). It's hard on purpose, but possible. See the <a href="#process">Amendment Process</a> section.</p></div>
+  <div class="card"><span class="num">VI</span><h3>Article VI – Supreme Law</h3><ul>
+   <li><b>Supremacy Clause:</b> the Constitution, federal laws and treaties are the "<b>supreme law of the land</b>." If a state law conflicts, the federal law wins.</li>
+   <li>The U.S. will pay debts from the Articles era.</li>
+   <li>All officials must take an <b>oath</b> to support the Constitution.</li>
+   <li><b>No religious test</b> can be required to hold office.</li></ul></div>
+  <div class="card"><span class="num">VII</span><h3>Article VII – Ratification</h3><p>The Constitution would go into effect once <b>9 of the 13 states</b> approved it in special <b>state conventions</b>. See <a href="#ratification">Ratification</a>.</p></div>
+ </div>
+</div></section>
+
+<!-- RATIFICATION -->
+<section class="band alt" id="ratification"><div class="wrap">
+ <h2>The Ratification Debate</h2>
+ <p><b>What Article VII required:</b> <b>9 of 13 states</b> had to ratify (approve) the Constitution through special <b>state conventions</b> (not state legislatures), so the people's chosen delegates decided. A big fight broke out between two sides.</p>
+ <table class="stack">
+  <thead><tr><th>Topic</th><th>Federalists (supported it)</th><th>Anti-Federalists (opposed it)</th></tr></thead>
+  <tbody>
+   <tr><td>Who</td><td><b>James Madison, Alexander Hamilton, John Jay</b>, George Washington, Benjamin Franklin</td><td><b>Patrick Henry, George Mason</b>, Samuel Adams, Richard Henry Lee, George Clinton, Mercy Otis Warren</td></tr>
+   <tr><td>Supporters</td><td>Merchants, people in cities and along the coast, wealthy landowners</td><td>Small farmers, people in rural and frontier areas</td></tr>
+   <tr><td>Main writing</td><td><b>The Federalist Papers</b>: 85 essays by Madison, Hamilton and Jay, signed "Publius"</td><td>Essays signed "Brutus" and "Federal Farmer"; speeches by Patrick Henry</td></tr>
+   <tr><td>Their reasons</td><td><ul><li>The Articles failed; the country needed a <b>stronger national government</b> to tax, defend, and regulate trade.</li><li><b>Separation of powers</b> and <b>checks and balances</b> stop any branch from becoming a tyrant.</li><li><b>Federalism</b> lets states keep many powers.</li><li>A large republic keeps any one group (faction) from taking over (Federalist No. 10).</li><li>A Bill of Rights wasn't needed: the government only had the powers listed.</li></ul></td>
+   <td><ul><li>The national government would be <b>too powerful</b> and could become a tyranny, like the king.</li><li>States would <b>lose their power</b>.</li><li>There was <b>no Bill of Rights</b> to protect individual freedoms. (Their biggest complaint!)</li><li>The President might act like a king.</li><li>The "necessary and proper" clause was too open-ended.</li><li>A distant government couldn't truly represent ordinary people.</li></ul></td></tr>
+  </tbody>
+ </table>
+ <div class="grid">
+  <div class="card"><h3>How they compromised</h3><p>Federalists <b>promised to add a Bill of Rights</b> after the Constitution was ratified. That promise won votes in key states like Massachusetts, Virginia and New York, several of which ratified while sending suggested amendments.</p><p>James Madison kept the promise. In 1789 he proposed amendments in the first Congress. <b>Ten were ratified on December 15, 1791</b>: the <b>Bill of Rights</b>.</p></div>
+  <div class="card"><h3>Ratification timeline</h3><ul>
+   <li><b>Dec 7, 1787:</b> Delaware is <b>first</b>.</li>
+   <li><b>June 21, 1788:</b> New Hampshire is <b>9th</b>, so the Constitution becomes official.</li>
+   <li><b>June–July 1788:</b> Virginia and New York (big, important states) ratify after hard debates.</li>
+   <li><b>April 30, 1789:</b> George Washington becomes the first President.</li>
+   <li><b>May 29, 1790:</b> Rhode Island is <b>last</b> (13th).</li></ul></div>
+ </div>
+</div></section>
+
+<!-- PROCESS -->
+<section class="band" id="process"><div class="wrap">
+ <h2>The Amendment Process (Article V)</h2>
+ <p>Changing the Constitution takes <b>two steps</b>: first an amendment is <b>proposed</b>, then it is <b>ratified</b>. Each step has two possible ways. It was made hard on purpose so the Constitution isn't changed for small reasons, but possible so it can grow with the country.</p>
+ <div class="grid">
+  <div class="card"><h3><span class="kicker">Step 1: Propose</span></h3>
+   <p><b>Way A – Congress (used for all 27 amendments):</b> 2/3 of the <b>House</b> (290 of 435) <b>and</b> 2/3 of the <b>Senate</b> (67 of 100) vote yes.</p>
+   <p><b>Way B – National convention (never used):</b> 2/3 of the <b>state legislatures</b> (34 of 50) ask Congress to call a national convention, which proposes amendments.</p>
+  </div>
+  <div class="card"><h3><span class="kicker">Step 2: Ratify</span></h3>
+   <p><b>Way A – State legislatures (used 26 times):</b> 3/4 of state legislatures (<b>38 of 50</b>) approve.</p>
+   <p><b>Way B – State conventions (used once):</b> special conventions in 3/4 of the states (<b>38 of 50</b>) approve. Only the <b>21st Amendment</b> (ending Prohibition) was ratified this way.</p>
+   <p>Congress chooses which ratification method to use.</p>
+  </div>
+  <div class="card"><h3>Remember</h3><ul>
+   <li>The <b>President has no official role</b>: he doesn't sign or veto amendments.</li>
+   <li>Congress often sets a <b>time limit</b> (usually 7 years) for ratifying.</li>
+   <li>Over 11,000 amendments have been suggested; only 33 were sent to the states and <b>27 were ratified</b>.</li>
+   <li>Shortcut: <b>propose 2/3, ratify 3/4</b>.</li></ul></div>
+ </div>
+ <table class="stack">
+  <thead><tr><th>Path</th><th>Proposed by</th><th>Ratified by</th><th>Used</th></tr></thead>
+  <tbody>
+   <tr><td>1 (most common)</td><td>2/3 of both houses of Congress</td><td>3/4 of state legislatures (38)</td><td>26 times</td></tr>
+   <tr><td>2</td><td>2/3 of both houses of Congress</td><td>3/4 of state conventions (38)</td><td>Once (21st)</td></tr>
+   <tr><td>3</td><td>National convention (asked for by 2/3 of states, 34)</td><td>3/4 of state legislatures (38)</td><td>Never</td></tr>
+   <tr><td>4</td><td>National convention (asked for by 2/3 of states, 34)</td><td>3/4 of state conventions (38)</td><td>Never</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<!-- BILL OF RIGHTS -->
+<section class="band alt" id="bor"><div class="wrap">
+ <h2>The Bill of Rights, in depth</h2>
+ <p>The <b>first 10 amendments</b>, written mainly by <b>James Madison</b> and ratified <b>December 15, 1791</b>. They protect individual freedoms from the government and were the promise that won over Anti-Federalists. Many come straight from bad experiences with British rule.</p>
+ <div class="note"><b>Memory trick for the 1st Amendment: "RAPPS"</b> = Religion, Assembly, Press, Petition, Speech.</div>
+ <div id="borList"></div>
+</div></section>
+
+<!-- ALL AMENDMENTS -->
+<section class="band" id="amendments"><div class="wrap">
+ <h2>All 27 amendments, simply explained</h2>
+ <p>Groups to remember: <b>1–10</b> Bill of Rights · <b>13, 14, 15</b> Civil War ("Reconstruction") amendments · <b>15, 19, 23, 24, 26</b> expanded voting rights · <b>18 and 21</b> started and ended Prohibition.</p>
+ <div class="grid" id="amdList"></div>
+</div></section>
+
+<!-- DECLARATION -->
+<section class="band alt" id="declaration"><div class="wrap">
+ <h2>From the Declaration to the Constitution</h2>
+ <p>The <b>Declaration of Independence (1776)</b> listed complaints (grievances) against King George III. When the founders wrote the Constitution and Bill of Rights, they made sure the new government <b>could not do those same things</b> to Americans.</p>
+ <table class="stack">
+  <thead><tr><th>Complaint in the Declaration</th><th>What the king did</th><th>How the Constitution fixed it</th></tr></thead>
+  <tbody>
+   <tr><td><b>1. Taxation without representation</b><br><span class="small">"imposing Taxes on us without our Consent"</span></td><td>Parliament taxed the colonies (Stamp Act, Townshend Acts, Tea Act) even though colonists had no one representing them in Parliament.</td><td><b>Article I, Section 8:</b> only <b>Congress</b>, made of representatives elected by the people, can tax. <b>Article I, Section 7:</b> all tax (revenue) bills must <b>start in the House of Representatives</b>, the house closest to the people (elected every 2 years). <b>Article I, Section 2:</b> representation is based on population, so the people taxed are represented.</td></tr>
+   <tr><td><b>2. No trials by jury</b><br><span class="small">"depriving us in many cases, of the benefits of Trial by Jury"</span></td><td>Colonists were tried by British judges without juries, and some were sent across the ocean to England for trial.</td><td><b>Article III, Section 2:</b> all criminal trials are by <b>jury</b>, held in the <b>state where the crime happened</b>. <b>6th Amendment:</b> speedy, public trial by an impartial jury from the local area. <b>7th Amendment:</b> jury trials in civil cases. <b>5th Amendment:</b> grand jury needed for serious charges.</td></tr>
+   <tr><td><b>3. Quartering troops</b><br><span class="small">"quartering large bodies of armed troops among us"</span></td><td>The Quartering Acts forced colonists to house and feed British soldiers. The king also kept armies in the colonies in peacetime.</td><td><b>3rd Amendment:</b> no soldier may be quartered in any house in peacetime <b>without the owner's consent</b>, and in war only as the law says. <b>Article I, Section 8:</b> only Congress can raise armies, and army money can be approved for only 2 years at a time. The President, a civilian, is Commander in Chief.</td></tr>
+   <tr><td><b>4. Allowed in homes without permission</b><br><span class="small">writs of assistance and general warrants</span></td><td>British officials used <b>writs of assistance</b> (general search warrants) to enter and search any home or ship, any time, for any reason.</td><td><b>4th Amendment:</b> no <b>unreasonable searches and seizures</b>. A <b>warrant</b> needs <b>probable cause</b>, must be sworn to, and must describe exactly the place to search and things to take.</td></tr>
+   <tr><td><b>5. King would not assent to laws</b><br><span class="small">"He has refused his Assent to Laws, the most wholesome and necessary for the public good"</span></td><td>The king refused to approve good laws passed by colonial assemblies, blocked governors from passing laws, and even shut down (dissolved) colonial legislatures.</td><td>There is <b>no king</b>: the <b>President is elected</b> for a limited <b>4-year term</b>. <b>Article I, Section 7:</b> Congress can <b>override a veto with a 2/3 vote</b> of both houses, so one person can't block a law forever. If the President doesn't act within 10 days while Congress is meeting, the bill becomes law anyway. Congress must meet every year, and the President can be <b>impeached</b>.</td></tr>
+  </tbody>
+ </table>
+ <div class="note">Other links: the Declaration's idea that power comes from "the consent of the governed" became the Preamble's "<b>We the People</b>." Complaints about the king controlling judges led to judges serving for life (Article III), so no one can threaten their jobs.</div>
+</div></section>
+
+<!-- QUIZ -->
+<section class="band" id="quiz"><div class="wrap">
+ <h2>Amendment quiz: all 27, random order</h2>
+ <p>Every amendment appears once, shuffled. Pick a mode, answer, and see right away if you got it.</p>
+ <div class="row">
+  <label for="qmode"><b>Mode:</b></label>
+  <select id="qmode"><option value="num">Situation → which amendment?</option><option value="what">Amendment number → what does it do?</option></select>
+  <button class="btn ghost" id="qnew" type="button">Reshuffle</button>
+ </div>
+ <div class="quiz" id="quizBox" aria-live="polite"></div>
+</div></section>
+
+<!-- TEST -->
+<section class="band alt" id="test"><div class="wrap">
+ <h2>Final practice test</h2>
+ <p>Covers every section. Questions and answer choices come in a new random order each time. Answer them all, then press <b>Grade my test</b> to see your score, the right answers, and why.</p>
+ <div class="row">
+  <label for="tlen"><b>Length:</b></label>
+  <select id="tlen"><option value="all">Full test (all questions)</option><option value="50">50 questions</option><option value="25">Quick 25</option></select>
+  <button class="btn ghost" id="tnew" type="button">New test</button>
+ </div>
+ <div id="testScoreTop"></div>
+ <form id="testForm"></form>
+ <div class="row"><button class="btn" id="tgrade" type="button">Grade my test</button><span class="small" id="tcount"></span></div>
+ <div id="testScore"></div>
+</div></section>
+</main>
+
+<footer>Study guide for 8th-grade U.S. History. Numbers like 435 Representatives and 38 states (3/4 of 50) are today's numbers. Good luck on your test!</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const BOR=[
+ {n:1,t:"Freedom of Religion, Speech, Press, Assembly, and Petition",says:"Congress can't set up an official national religion or stop people from practicing their religion. It can't stop people from speaking, publishing, gathering peacefully, or complaining to the government.",rights:["Religion: no official government church (Establishment Clause) and freedom to worship (Free Exercise Clause)","Speech: say what you think, even criticizing the government","Press: newspapers and media can report without government censorship","Assembly: gather peacefully (protests, meetings)","Petition: ask the government to fix problems"],ex:"Students wearing black armbands to protest a war was protected speech (Tinker v. Des Moines, 1969). Limits exist: you can't make true threats or falsely yell 'fire' in a crowded theater to cause a panic.",why:"Britain had an official church and punished printers and protesters who criticized the king."},
+ {n:2,t:"Right to Bear Arms",says:"Because a well-regulated militia is needed for a free state's security, the people's right to keep and bear arms shall not be taken away.",rights:["Right of the people to keep and bear arms (own weapons)","Connected to the need for a militia (citizen army)"],ex:"The Supreme Court ruled it protects an individual's right to have a handgun at home for self-defense (D.C. v. Heller, 2008). Governments can still make some reasonable gun laws.",why:"The British tried to take colonists' weapons, like at Lexington and Concord in 1775. Americans relied on citizen militias, not a big army."},
+ {n:3,t:"No Quartering of Soldiers",says:"In peacetime, soldiers can't be housed in your home without your permission. In wartime, only in a way the law allows.",rights:["Privacy and property: you control who lives in your home","Protection from the military taking over private homes"],ex:"It is rarely an issue today, which shows it worked!",why:"The Quartering Acts forced colonists to house and feed British soldiers."},
+ {n:4,t:"No Unreasonable Searches and Seizures",says:"People are protected from unreasonable searches and seizures of themselves, homes, papers and belongings. A warrant needs probable cause and must describe the place and items.",rights:["Privacy from unreasonable searches","Warrants need probable cause (a good reason) and must be specific","Evidence taken illegally usually can't be used in court (the exclusionary rule, Mapp v. Ohio, 1961)"],ex:"Police usually need a warrant to search your house or your cell phone (Riley v. California, 2014).",why:"British officials used writs of assistance to search any home anytime."},
+ {n:5,t:"Rights of the Accused; Due Process; Property",says:"Protects people accused of crimes and protects private property.",rights:["Grand jury: needed to charge someone with a serious federal crime","No double jeopardy: can't be tried twice for the same crime after being found not guilty","No self-incrimination: you don't have to testify against yourself ('plead the Fifth')","Due process: the government must follow fair, legal steps before taking life, liberty or property","Eminent domain: the government must pay a fair price (just compensation) if it takes private property for public use"],ex:"Police must read Miranda rights ('You have the right to remain silent...') before questioning a suspect in custody (Miranda v. Arizona, 1966).",why:"Under British rule, people could be forced to confess and punished without fair procedures."},
+ {n:6,t:"Right to a Fair and Speedy Trial",says:"In criminal cases, the accused gets a speedy and public trial by an impartial jury where the crime happened.",rights:["Speedy and public trial (no waiting in jail for years, no secret trials)","Impartial (fair) jury from the area","Be told what you're charged with","Confront (face and question) witnesses against you","Call witnesses to help you","Have a lawyer (the government provides one if you can't pay)"],ex:"Clarence Gideon couldn't afford a lawyer; the Supreme Court said states must provide one (Gideon v. Wainwright, 1963).",why:"Colonists were denied jury trials and sometimes shipped to England for trial."},
+ {n:7,t:"Jury Trials in Civil Cases",says:"In civil lawsuits (disagreements between people, not crimes) worth more than $20, you have the right to a jury trial.",rights:["Jury trial in federal civil cases over $20","Facts decided by a jury can't simply be re-examined by another court"],ex:"If someone sues you in federal court over a broken contract, either side can ask for a jury.",why:"British courts in the colonies often decided cases with no juries."},
+ {n:8,t:"No Excessive Bail or Cruel and Unusual Punishment",says:"Bail and fines can't be too high, and punishments can't be cruel and unusual.",rights:["No excessive bail (money paid to get out of jail before trial)","No excessive fines","No cruel and unusual punishment (like torture)"],ex:"The Court has ruled some punishments too harsh, such as the death penalty for crimes committed by people under 18 (Roper v. Simmons, 2005).",why:"English history had brutal punishments and impossible bail amounts."},
+ {n:9,t:"Rights Kept by the People",says:"Just because a right isn't listed in the Constitution doesn't mean people don't have it.",rights:["People keep rights not written down","The list of rights is not complete"],ex:"Courts have pointed to it when recognizing rights like privacy.",why:"Federalists worried a list of rights could be read as the only rights. This fixed that fear."},
+ {n:10,t:"Powers Reserved to the States and People",says:"Powers not given to the national government, and not forbidden to the states, belong to the states or the people.",rights:["Protects federalism (shared power)","States keep 'reserved powers' like running schools, setting up local governments, marriage laws, driver's licenses"],ex:"Each state decides the age you can get a driver's license.",why:"Anti-Federalists feared the national government would swallow up the states."}
+];
+
+const AMD=[
+ {n:1,y:1791,t:"Five basic freedoms",s:"Protects freedom of religion, speech, press, assembly and petition.",k:["Religion","Speech","Press","Assembly","Petition"],q:"A newspaper prints an article criticizing the President, and the government can't shut it down. Which amendment protects this?"},
+ {n:2,y:1791,t:"Right to bear arms",s:"People have the right to keep and bear arms.",k:["Keep and bear arms","Militia"],q:"Which amendment protects a person's right to own a gun?"},
+ {n:3,y:1791,t:"No quartering soldiers",s:"The government can't make you house soldiers in peacetime without your permission.",k:["No soldiers in your home without consent"],q:"The army tells a family that 5 soldiers will move into their house during peacetime. Which amendment says they can refuse?"},
+ {n:4,y:1791,t:"Searches and seizures",s:"Protects against unreasonable searches and seizures. Warrants need probable cause.",k:["Privacy","Search warrants","Probable cause"],q:"Police want to search your house but have no warrant and no good reason. Which amendment protects you?"},
+ {n:5,y:1791,t:"Rights of the accused",s:"Grand jury, no double jeopardy, no self-incrimination, due process, and fair pay if the government takes property.",k:["Plead the Fifth","No double jeopardy","Due process","Grand jury","Eminent domain"],q:"A suspect says, 'I refuse to answer because it might make me look guilty.' Which amendment lets them do that?"},
+ {n:6,y:1791,t:"Fair criminal trial",s:"Speedy, public trial; impartial jury; know the charges; face witnesses; have a lawyer.",k:["Speedy and public trial","Impartial jury","Right to a lawyer"],q:"A person accused of a crime can't afford a lawyer, so the court provides one. Which amendment guarantees this?"},
+ {n:7,y:1791,t:"Civil jury trials",s:"Right to a jury in civil (non-criminal) lawsuits over $20.",k:["Jury in civil cases","Over $20"],q:"Two neighbors sue each other in federal court over $5,000 in damage. Which amendment gives them a right to a jury?"},
+ {n:8,y:1791,t:"No cruel punishment",s:"No excessive bail or fines, and no cruel and unusual punishment.",k:["Fair bail","No excessive fines","No cruel and unusual punishment"],q:"A judge sets bail at $50 million for stealing a bike. Which amendment says that is too much?"},
+ {n:9,y:1791,t:"Other rights of the people",s:"People have rights even if they aren't listed in the Constitution.",k:["Unlisted rights still exist"],q:"Which amendment says the rights listed in the Constitution are NOT the only rights people have?"},
+ {n:10,y:1791,t:"Powers of the states",s:"Powers not given to the national government belong to the states or the people.",k:["Reserved powers","Federalism"],q:"A state sets its own rules for getting a driver's license because the Constitution doesn't give that power to Congress. Which amendment allows this?"},
+ {n:11,y:1795,t:"Suing states",s:"A person from another state or country can't sue a state in federal court.",k:["Limits lawsuits against states"],q:"A citizen of Georgia tries to sue the state of Ohio in federal court and is blocked. Which amendment is this?"},
+ {n:12,y:1804,t:"Separate votes for President and VP",s:"Electors cast one vote for President and a separate vote for Vice President.",k:["Electoral College reform","Separate ballots"],q:"After a tie between Jefferson and Burr in 1800, which amendment made electors vote separately for President and Vice President?"},
+ {n:13,y:1865,t:"Ends slavery",s:"Slavery is abolished (ended) in the United States.",k:["Abolished slavery","Civil War amendment"],q:"Which amendment, ratified in 1865, ended slavery in the United States?"},
+ {n:14,y:1868,t:"Citizenship and equal protection",s:"Anyone born or naturalized in the U.S. is a citizen. States must give everyone equal protection of the laws and due process.",k:["Citizenship","Equal protection","Due process from states"],q:"Which amendment says everyone born in the U.S. is a citizen and gets 'equal protection of the laws'?"},
+ {n:15,y:1870,t:"Voting regardless of race",s:"The right to vote can't be denied because of race, color, or having been enslaved.",k:["Voting rights for African American men"],q:"Which amendment says a man can't be denied the right to vote because of his race or color?"},
+ {n:16,y:1913,t:"Income tax",s:"Congress can collect a tax on people's incomes.",k:["Federal income tax"],q:"Every April, people pay a tax on the money they earned. Which amendment allows Congress to collect it?"},
+ {n:17,y:1913,t:"Direct election of senators",s:"Senators are elected directly by the voters, not by state legislatures.",k:["People elect senators"],q:"Which amendment lets voters, not state legislatures, choose their U.S. senators?"},
+ {n:18,y:1919,t:"Prohibition",s:"Banned making, selling and transporting alcohol.",k:["Ban on alcohol"],q:"Which amendment banned the making and selling of alcohol in 1919?"},
+ {n:19,y:1920,t:"Women's suffrage",s:"The right to vote can't be denied because of sex. Women can vote.",k:["Women's right to vote"],q:"Which amendment gave women the right to vote in 1920?"},
+ {n:20,y:1933,t:"'Lame duck' amendment",s:"New President takes office January 20; new Congress starts January 3. Shortens the time between election and taking office.",k:["January 20 inauguration","January 3 for Congress"],q:"Which amendment moved the President's inauguration to January 20?"},
+ {n:21,y:1933,t:"Ends Prohibition",s:"Repealed (canceled) the 18th Amendment, so alcohol was legal again. The only amendment ratified by state conventions.",k:["Repealed the 18th","Ratified by state conventions"],q:"Which amendment repealed Prohibition and is the only one ratified by state conventions?"},
+ {n:22,y:1951,t:"Two-term limit",s:"A President can be elected only twice (at most 10 years in office).",k:["Presidential term limits"],q:"After FDR won four elections, which amendment limited Presidents to two elected terms?"},
+ {n:23,y:1961,t:"Electoral votes for D.C.",s:"Washington, D.C. gets electoral votes for President (3).",k:["D.C. votes for President"],q:"Which amendment lets people living in Washington, D.C. vote for President through electoral votes?"},
+ {n:24,y:1964,t:"No poll taxes",s:"Bans poll taxes (paying a fee to vote) in federal elections.",k:["No fee to vote"],q:"A state charges people $2 to vote in a federal election. Which amendment bans this?"},
+ {n:25,y:1967,t:"Presidential succession and disability",s:"If the President dies, resigns or can't do the job, the Vice President takes over. A VP vacancy is filled by the President with Congress's approval.",k:["VP becomes President","Filling a VP vacancy","Presidential disability"],q:"The President becomes too sick to do the job. Which amendment explains how the Vice President takes over?"},
+ {n:26,y:1971,t:"Voting age 18",s:"Citizens 18 or older can vote.",k:["Voting age lowered from 21 to 18"],q:"Which amendment lowered the voting age to 18?"},
+ {n:27,y:1992,t:"Congressional pay",s:"A pay raise Congress votes for itself can't start until after the next election for the House.",k:["Delays Congress pay changes","Proposed in 1789, ratified in 1992"],q:"Congress votes itself a raise, but it can't take effect until after the next election. Which amendment says so?"}
+];
+const ord=n=>n+(n%100>=11&&n%100<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
+
+$("#borList").innerHTML=BOR.map(b=>`<article class="bor"><header><span class="num">${b.n}</span><h3>${ord(b.n)} Amendment: ${b.t}</h3></header><div class="in">
+<div><h4>What it says (simple)</h4><p>${b.says}</p><h4>Why the founders added it</h4><p>${b.why}</p></div>
+<div><h4>Rights it protects</h4><ul>${b.rights.map(r=>`<li>${r}</li>`).join("")}</ul><h4>Real-life example</h4><p>${b.ex}</p></div></div></article>`).join("");
+
+$("#amdList").innerHTML=AMD.map(a=>`<div class="card amd"><div class="row" style="margin:0 0 6px;justify-content:space-between"><span class="num">${ord(a.n)}</span><span class="yr">${a.y}</span></div><h3 style="margin:4px 0 6px">${a.t}</h3><p style="margin:0 0 8px">${a.s}</p><ul style="margin:0">${a.k.map(x=>`<li><b>${x}</b></li>`).join("")}</ul></div>`).join("");
+
+/* Amendment quiz */
+let Q=[],qi=0,qs=0,answered=false;
+function newQuiz(){Q=shuffle(AMD);qi=0;qs=0;showQ()}
+function showQ(){
+ const box=$("#quizBox"),mode=$("#qmode").value;
+ if(qi>=Q.length){box.innerHTML=`<p class="qtext">Done! You got ${qs} of ${Q.length} right (${Math.round(qs/Q.length*100)}%).</p><p>${qs===Q.length?"Perfect score. You know your amendments!":"Reshuffle and try again to beat your score."}</p><button class="btn" type="button" id="qagain">Try again</button>`;$("#qagain").onclick=newQuiz;return}
+ const a=Q[qi];answered=false;
+ const others=shuffle(AMD.filter(x=>x.n!==a.n)).slice(0,3);
+ const opts=shuffle([a,...others]);
+ const text=mode==="num"?a.q:`What does the ${ord(a.n)} Amendment do?`;
+ box.innerHTML=`<div class="qmeta"><span>Question ${qi+1} of ${Q.length}</span><span>Score: ${qs}</span></div><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div>
+ <p class="qtext">${text}</p><div class="opts">${opts.map(o=>`<button type="button" class="opt" data-n="${o.n}">${mode==="num"?ord(o.n)+" Amendment":o.s}</button>`).join("")}</div><div id="qfb"></div>`;
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b,a));
+}
+function pick(b,a){
+ if(answered)return;answered=true;
+ const ok=+b.dataset.n===a.n;if(ok)qs++;
+ $("#quizBox").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.n===a.n)x.classList.add("right")});
+ if(!ok)b.classList.add("wrong");
+ $("#qfb").innerHTML=`<p class="fb ${ok?"good":"no"}">${ok?"Correct!":"Not quite."} The ${ord(a.n)} Amendment (${a.y}): ${a.s}</p><button class="btn" type="button" id="qnext">${qi+1<Q.length?"Next question":"See my score"}</button>`;
+ $("#qnext").onclick=()=>{qi++;showQ()};$("#qnext").focus();
+}
+$("#qnew").onclick=newQuiz;$("#qmode").onchange=newQuiz;
+
+/* Final test */
+const T=[
+ ["Articles","Who led the committee that wrote the Articles of Confederation?",["John Dickinson","James Madison","Thomas Jefferson","Alexander Hamilton"],"John Dickinson led the committee in 1776."],
+ ["Articles","In what year did the Articles of Confederation finally go into effect after all 13 states ratified them?",["1781","1776","1787","1791"],"Maryland ratified last, in 1781."],
+ ["Articles","Under the Articles, how many votes did each state have in Congress?",["One, no matter its size","It depended on population","Two","It depended on wealth"],"Every state had one vote, which upset large states."],
+ ["Articles","Which power did Congress NOT have under the Articles?",["Collecting taxes","Declaring war","Making treaties","Running a post office"],"Congress could only ask states for money; it couldn't tax."],
+ ["Articles","What was needed to change (amend) the Articles of Confederation?",["All 13 states agreeing","9 states agreeing","A 2/3 vote of Congress","3/4 of the states agreeing"],"Unanimous approval made the Articles nearly impossible to fix."],
+ ["Articles","How many states had to agree to pass an important law under the Articles?",["9 of 13","7 of 13","All 13","10 of 13"],"9 of 13 made passing laws hard."],
+ ["Articles","Which branch of government existed under the Articles?",["Only a legislature (Congress)","All three branches","A legislature and an executive","A legislature and courts"],"There was no President and no national courts."],
+ ["Articles","Which was a SUCCESS of the government under the Articles?",["The Northwest Ordinance, which set up how territories became states","Creating a national income tax","Creating one national currency","Creating the Supreme Court"],"The Northwest Ordinance of 1787 organized western land and new states."],
+ ["Articles","Why couldn't the national government under the Articles settle trade fights between states?",["It had no power to regulate trade between states","It had too many courts","The President vetoed trade laws","States had no trade"],"Congress could not regulate interstate commerce."],
+ ["Shays","Where did Shays' Rebellion take place?",["Western Massachusetts","Virginia","New York City","Georgia"],"Farmers in western Massachusetts rebelled in 1786–1787."],
+ ["Shays","Why did the farmers in Shays' Rebellion rebel?",["They were losing their farms and being jailed over debts and high taxes","They wanted independence from Britain","They wanted a king","They were angry about the Bill of Rights"],"Debt, high state taxes and farm foreclosures caused the uprising."],
+ ["Shays","What weakness of the Articles did Shays' Rebellion most clearly show?",["The national government couldn't raise an army to keep order","The President was too powerful","There were too many national courts","States had too little power"],"With no army and no tax money, Congress couldn't respond; Massachusetts used a privately paid militia."],
+ ["Shays","What was one important result of Shays' Rebellion?",["It pushed leaders to call the Constitutional Convention","It created the Bill of Rights","It ended slavery","It started the Revolutionary War"],"It convinced many that the Articles needed fixing, leading to the 1787 convention."],
+ ["Convention","Where was the Constitutional Convention held?",["Philadelphia (Independence Hall)","Boston","New York City","Annapolis"],"Delegates met in the Pennsylvania State House."],
+ ["Convention","When was the Constitutional Convention held?",["May to September 1787","July 1776","1781","1791"],"May 25 to September 17, 1787."],
+ ["Convention","Who was chosen to lead (preside over) the Constitutional Convention?",["George Washington","Benjamin Franklin","James Madison","Thomas Jefferson"],"Washington's leadership gave the convention respect."],
+ ["Convention","Who is called the 'Father of the Constitution'?",["James Madison","George Washington","Alexander Hamilton","John Adams"],"Madison wrote the Virginia Plan and kept detailed notes."],
+ ["Convention","Which state did NOT send delegates to the convention?",["Rhode Island","Virginia","Delaware","New Jersey"],"Rhode Island feared a strong national government."],
+ ["Convention","What was the original purpose of the Constitutional Convention?",["To revise (fix) the Articles of Confederation","To declare independence","To elect a President","To write the Bill of Rights"],"They were sent to fix the Articles but wrote a new Constitution."],
+ ["Convention","The Virginia Plan wanted representation in Congress to be based on...",["Population, in both houses","Equal votes for every state","Wealth only","Land size"],"More people meant more representatives, which helped large states."],
+ ["Convention","The New Jersey Plan called for...",["A one-house Congress with equal votes for each state","A two-house Congress based on population","No Congress at all","A king"],"William Paterson's plan protected small states."],
+ ["Convention","Which states did the Virginia Plan favor?",["Large states","Small states","Southern states only","No states"],"Population-based representation helped big states."],
+ ["Convention","What did the Great Compromise create?",["A House based on population and a Senate with 2 senators per state","A one-house Congress","A Senate based on population","A Congress chosen by the President"],"It combined ideas from both plans."],
+ ["Convention","Who proposed the Great (Connecticut) Compromise?",["Roger Sherman","William Paterson","Edmund Randolph","Patrick Henry"],"Roger Sherman of Connecticut, with Oliver Ellsworth."],
+ ["Convention","What issue did the Three-Fifths Compromise settle?",["How enslaved people would be counted for representation and taxes","How many senators each state gets","How long the President serves","Where the capital would be"],"North and South disagreed on counting enslaved people."],
+ ["Convention","Under the Three-Fifths Compromise, enslaved people were counted...",["As 3/5 of a person for both representation and taxes","Fully for representation only","Not at all","Only for taxes"],"3 of every 5 enslaved people counted for both."],
+ ["Convention","Which amendments ended the Three-Fifths Compromise?",["13th and 14th","1st and 2nd","19th and 26th","18th and 21st"],"The 13th ended slavery; the 14th counts every whole person."],
+ ["Convention","How many delegates signed the Constitution on September 17, 1787?",["39","55","13","56"],"55 attended, but 39 signed."],
+ ["Structure","Article I of the Constitution creates which branch?",["Legislative (Congress)","Executive (President)","Judicial (courts)","State governments"],"Article I = Congress, which makes laws."],
+ ["Structure","Article II of the Constitution creates which branch?",["Executive (President)","Legislative (Congress)","Judicial (courts)","The amendment process"],"Article II = the President, who carries out laws."],
+ ["Structure","Article III of the Constitution creates which branch?",["Judicial (courts)","Executive (President)","Legislative (Congress)","State militias"],"Article III = the Supreme Court and federal courts, which interpret laws."],
+ ["Structure","Which is a power of Congress?",["Declaring war","Granting pardons","Being Commander in Chief","Appointing Supreme Court justices"],"Only Congress can declare war."],
+ ["Structure","What does the 'elastic' (Necessary and Proper) clause allow?",["Congress can make laws needed to carry out its listed powers","The President can ignore Congress","States can leave the Union","Judges can serve for life"],"It 'stretches' Congress's power to fit new needs."],
+ ["Structure","Where must all bills to raise money (taxes) begin?",["The House of Representatives","The Senate","The Supreme Court","The President's office"],"Article I, Section 7: the House is closest to the people."],
+ ["Structure","Which is a power of the President?",["Commander in Chief of the military","Declaring war","Collecting taxes","Deciding if laws are constitutional"],"Article II makes the President Commander in Chief."],
+ ["Structure","How long do Supreme Court justices serve?",["For life ('during good behavior')","4 years","6 years","10 years"],"Life terms keep judges independent."],
+ ["Structure","What does the Supremacy Clause (Article VI) say?",["The Constitution and federal laws are the supreme law of the land","States can ignore federal laws","The President is above the law","The Supreme Court can write laws"],"Federal law wins when it conflicts with state law."],
+ ["Structure","What is Article IV mostly about?",["Relations among the states and adding new states","The President's powers","How to amend the Constitution","Ratifying the Constitution"],"Full faith and credit, extradition, new states, republican government."],
+ ["Structure","How can Congress override a President's veto?",["A 2/3 vote in both houses","A simple majority in the House","A 3/4 vote of the states","A Supreme Court ruling"],"2/3 of both the House and Senate."],
+ ["Structure","How many years must a President be to serve?",["At least 35","At least 25","At least 30","At least 40"],"Representatives 25, Senators 30, President 35."],
+ ["Structure","In impeachment, what does each house do?",["The House charges (impeaches); the Senate holds the trial","The Senate charges; the House holds the trial","The Supreme Court charges; Congress votes","The President decides"],"House impeaches, Senate tries."],
+ ["Structure","Which case established judicial review?",["Marbury v. Madison (1803)","Gideon v. Wainwright","Tinker v. Des Moines","Miranda v. Arizona"],"Judicial review lets courts strike down unconstitutional laws."],
+ ["Ratification","What did Article VII require for the Constitution to go into effect?",["9 of the 13 states had to ratify it","All 13 states had to ratify it","Congress had to vote 2/3","The President had to sign it"],"9 of 13 state conventions."],
+ ["Ratification","Who wrote the Federalist Papers?",["Madison, Hamilton and Jay","Washington, Franklin and Adams","Henry, Mason and Adams","Jefferson, Paine and Lee"],"85 essays signed 'Publius.'"],
+ ["Ratification","Why did Federalists support the Constitution?",["The country needed a stronger national government to fix the Articles' problems","They wanted a king","They wanted states to have all the power","They opposed a national army"],"Checks and balances would keep the stronger government in line."],
+ ["Ratification","What was the Anti-Federalists' biggest complaint about the Constitution?",["It had no Bill of Rights","It gave states too much power","It had no President","It created too weak a government"],"They feared losing individual freedoms."],
+ ["Ratification","Which person was a leading Anti-Federalist?",["Patrick Henry","Alexander Hamilton","John Jay","James Madison"],"Patrick Henry strongly opposed the Constitution."],
+ ["Ratification","How did Federalists and Anti-Federalists compromise?",["Federalists promised to add a Bill of Rights","They agreed to keep the Articles","They removed the President","They gave each state two Presidents"],"The Bill of Rights was ratified in 1791."],
+ ["Ratification","Which state was the 9th to ratify, making the Constitution official?",["New Hampshire","Delaware","Virginia","Rhode Island"],"New Hampshire, June 21, 1788."],
+ ["Ratification","Which state was the first to ratify the Constitution?",["Delaware","Pennsylvania","New York","Massachusetts"],"Delaware, December 7, 1787: 'The First State.'"],
+ ["Ratification","Which group was mostly made up of small farmers and rural people?",["Anti-Federalists","Federalists","Loyalists","Delegates"],"Rural farmers feared a distant, powerful government."],
+ ["Process","What is the most common way to propose an amendment?",["A 2/3 vote of both houses of Congress","A 3/4 vote of the states","The President's signature","A Supreme Court decision"],"All 27 amendments were proposed this way."],
+ ["Process","What is the other way to propose an amendment (never used)?",["A national convention called at the request of 2/3 of the states","A vote of the Supreme Court","An order from the President","A national vote of the people"],"34 of 50 state legislatures would have to ask."],
+ ["Process","How many states must ratify an amendment?",["3/4 of the states (38 of 50)","2/3 of the states (34)","Half of the states (25)","All 50 states"],"Remember: propose 2/3, ratify 3/4."],
+ ["Process","Which is the only amendment ratified by state conventions?",["21st","19th","1st","13th"],"The 21st, which ended Prohibition."],
+ ["Process","What role does the President have in the amendment process?",["None; the President doesn't sign or veto amendments","The President must sign it","The President proposes all amendments","The President can veto amendments"],"Article V gives the President no formal role."],
+ ["Bill","In what year was the Bill of Rights ratified?",["1791","1787","1776","1865"],"December 15, 1791."],
+ ["Bill","Which freedoms are in the 1st Amendment?",["Religion, speech, press, assembly, petition","Bear arms and militia","Jury trial and lawyer","Vote and run for office"],"Remember RAPPS."],
+ ["Bill","'Pleading the Fifth' means using which right?",["Not having to testify against yourself","Owning a gun","Having a lawyer","Practicing your religion"],"The 5th protects against self-incrimination."],
+ ["Bill","Which amendment protects against double jeopardy (being tried twice for the same crime)?",["5th","6th","8th","4th"],"Part of the 5th Amendment."],
+ ["Bill","Which amendment guarantees the right to a lawyer and a speedy, public trial?",["6th","5th","7th","9th"],"6th Amendment rights of the accused at trial."],
+ ["Bill","Which amendment bans cruel and unusual punishment?",["8th","4th","6th","10th"],"Also bans excessive bail and fines."],
+ ["Bill","Which amendment requires a warrant with probable cause for most searches?",["4th","3rd","5th","2nd"],"No unreasonable searches and seizures."],
+ ["Bill","Which amendment gives powers not given to the national government to the states or the people?",["10th","9th","1st","14th"],"Reserved powers, federalism."],
+ ["Bill","Which amendment says people have rights even if they aren't listed in the Constitution?",["9th","10th","7th","2nd"],"Unlisted rights are still kept by the people."],
+ ["Bill","Which amendment guarantees a jury trial in civil cases over $20?",["7th","6th","5th","8th"],"Civil cases are lawsuits, not crimes."],
+ ["Bill","Which amendment protects the right to keep and bear arms?",["2nd","1st","3rd","4th"],"Linked to the need for a militia."],
+ ["Bill","Who mainly wrote the Bill of Rights?",["James Madison","Thomas Jefferson","George Mason","John Jay"],"Madison drafted them in the first Congress in 1789."],
+ ["Amendments","Which amendment abolished slavery?",["13th","14th","15th","19th"],"Ratified in 1865 after the Civil War."],
+ ["Amendments","Which amendment gave women the right to vote?",["19th","15th","26th","24th"],"Ratified in 1920."],
+ ["Amendments","Which amendment lowered the voting age to 18?",["26th","24th","19th","23rd"],"Ratified in 1971."],
+ ["Amendments","Which amendment guarantees citizenship to people born in the U.S. and equal protection of the laws?",["14th","13th","15th","1st"],"Ratified in 1868."],
+ ["Amendments","Which amendment limits a President to two elected terms?",["22nd","20th","25th","12th"],"Ratified in 1951 after FDR's four elections."],
+ ["Amendments","Which amendment repealed Prohibition?",["21st","18th","16th","20th"],"It canceled the 18th Amendment."],
+ ["Amendments","Which amendment lets voters directly elect U.S. senators?",["17th","16th","12th","15th"],"Before 1913, state legislatures chose senators."],
+ ["Amendments","Which amendment banned poll taxes in federal elections?",["24th","15th","19th","26th"],"Ratified in 1964."],
+ ["Amendments","Which amendment allows a federal income tax?",["16th","17th","18th","27th"],"Ratified in 1913."],
+ ["Amendments","Which amendment explains what happens if the President dies, resigns or can't do the job?",["25th","22nd","20th","12th"],"Ratified in 1967."],
+ ["Declaration","The Declaration complained about quartering troops. Which amendment fixed this?",["3rd","4th","2nd","8th"],"No soldiers in homes in peacetime without consent."],
+ ["Declaration","The Declaration complained about officials entering homes without permission (writs of assistance). What fixed this?",["The 4th Amendment","The 1st Amendment","The 10th Amendment","Article VII"],"Searches need specific warrants based on probable cause."],
+ ["Declaration","How did the Constitution fix 'taxation without representation'?",["Only Congress, elected by the people, can tax, and tax bills must start in the House","The President sets all taxes","States can tax the national government","Taxes were banned"],"Article I, Sections 7 and 8."],
+ ["Declaration","How did the Constitution fix the complaint about being denied trial by jury?",["Article III and the 6th Amendment guarantee jury trials","The President decides every case","Trials are held in England","Juries were banned"],"Jury trials in the state and district where the crime happened."],
+ ["Declaration","The king refused to approve good laws. How does the Constitution prevent one person from blocking laws forever?",["Congress can override a veto with a 2/3 vote, and the President is elected for 4 years","The President can never veto","Judges approve all laws","States approve every law"],"No king: a limited, elected President whose veto can be overridden."]
+];
+
+let cur=[];
+function newTest(){
+ const len=$("#tlen").value;let s=shuffle(T);if(len!=="all")s=s.slice(0,+len);
+ cur=s.map(([topic,q,opts,e])=>{const o=shuffle(opts.map((t,i)=>({t,ok:i===0})));return{topic,q,o,e,ans:o.findIndex(x=>x.ok)}});
+ $("#testForm").innerHTML=cur.map((x,i)=>`<fieldset class="tq" id="tq${i}"><legend>${i+1}. ${x.q}</legend>${x.o.map((o,j)=>`<label><input type="radio" name="t${i}" value="${j}"><span>${o.t}</span></label>`).join("")}<div class="tx"></div></fieldset>`).join("");
+ $("#testScore").innerHTML="";$("#testScoreTop").innerHTML="";updCount();
+}
+function updCount(){const n=cur.filter((_,i)=>document.querySelector(`input[name=t${i}]:checked`)).length;$("#tcount").textContent=`${n} of ${cur.length} answered`}
+$("#testForm").addEventListener("change",updCount);
+$("#testForm").addEventListener("submit",e=>e.preventDefault());
+function grade(){
+ let right=0;const by={};
+ cur.forEach((x,i)=>{
+  const f=$("#tq"+i),pick=document.querySelector(`input[name=t${i}]:checked`),p=pick?+pick.value:-1,ok=p===x.ans;
+  if(ok)right++;by[x.topic]=by[x.topic]||[0,0];by[x.topic][1]++;if(ok)by[x.topic][0]++;
+  f.className="tq "+(ok?"got":"miss");
+  f.querySelectorAll("label").forEach((l,j)=>{l.classList.toggle("ans",j===x.ans);l.classList.toggle("pick",j===p&&!ok)});
+  f.querySelector(".tx").innerHTML=`<p class="exp"><b>${ok?"Correct.":p<0?"Not answered.":"Incorrect."}</b> Answer: ${x.o[x.ans].t}. ${x.e}</p>`;
+ });
+ const pct=Math.round(right/cur.length*100),g=pct>=90?"A":pct>=80?"B":pct>=70?"C":pct>=60?"D":"F";
+ const names={Articles:"Articles of Confederation",Shays:"Shays' Rebellion",Convention:"Constitutional Convention",Structure:"Constitution structure",Ratification:"Ratification debate",Process:"Amendment process",Bill:"Bill of Rights",Amendments:"Other amendments",Declaration:"Declaration → Constitution"};
+ const html=`<div class="score"><b>${right} / ${cur.length} · ${pct}% (${g})</b>${pct>=90?"Excellent! You're ready.":pct>=70?"Good work. Review the topics below with the lowest scores.":"Keep studying. Re-read the sections with low scores, then take a new test."}
+ <div class="topics">${Object.entries(by).map(([k,[a,b]])=>`<span>${names[k]}: <b>${a}/${b}</b></span>`).join("")}</div></div>`;
+ $("#testScore").innerHTML=html;$("#testScoreTop").innerHTML=html;
+ $("#testScoreTop").scrollIntoView({block:"start"});
+}
+$("#tgrade").onclick=grade;$("#tnew").onclick=newTest;$("#tlen").onchange=newTest;
+newQuiz();newTest();
+}
+</script>
+</body>
+</html>
