@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Constitution Study Guide</title>
-<meta name="claude:search" content="An 8th-grade study guide for a U.S. Constitution history test, written in simple words. It covers the Articles of Confederation, Shays' Rebellion, the Constitutional Convention and its compromises, Articles I to VII, the ratification debate, the amendment process, the Bill of Rights in depth, all 27 amendments, and how the Constitution answered the Declaration's complaints. It has a random-order amendment quiz and a large graded practice test, set in red, white and blue with Caslon-style headings.">
+<meta name="claude:search" content="An 8th-grade study guide for a U.S. Constitution history test, written in simple words. It covers the Articles of Confederation, Shays' Rebellion, the Constitutional Convention and its compromises, Articles I to VII, the ratification debate, the amendment process, the Bill of Rights in depth, all 27 amendments, and how the Constitution answered the Declaration's complaints. It has four practice tests with multiple-choice and written questions, a random-order amendment quiz, and a large graded final test, set in red, white and blue with Caslon-style headings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -82,6 +82,9 @@ select{padding:8px 12px;border:2px solid var(--line);background:var(--bg);color:
 .score b{font-family:"Libre Caslon Text",serif;font-size:clamp(34px,6vw,52px);display:block;line-height:1.1}
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 20px;margin-top:10px;font-size:15px}
 .small{font-size:14px;color:var(--mute)}
+textarea{display:block;width:100%;margin-top:8px;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical}
+.ptab[aria-selected=true]{background:var(--blue);color:#fff!important}
+.kp{width:20px;height:20px;flex:none;margin-top:3px}
 footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
@@ -115,7 +118,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scr
 </header>
 
 <nav aria-label="Sections"><div class="scroll">
- <a href="#articles">Articles of Confederation</a><a href="#convention">Convention</a><a href="#structure">Structure</a><a href="#ratification">Ratification</a><a href="#process">Amendment Process</a><a href="#bor">Bill of Rights</a><a href="#amendments">All 27 Amendments</a><a href="#declaration">Declaration → Constitution</a><a href="#quiz">Amendment Quiz</a><a href="#test">Final Test</a>
+ <a href="#articles">Articles of Confederation</a><a href="#convention">Convention</a><a href="#structure">Structure</a><a href="#ratification">Ratification</a><a href="#process">Amendment Process</a><a href="#bor">Bill of Rights</a><a href="#amendments">All 27 Amendments</a><a href="#declaration">Declaration → Constitution</a><a href="#practice">Practice Tests</a><a href="#quiz">Amendment Quiz</a><a href="#test">Final Test</a>
 </div></nav>
 
 <main>
@@ -368,8 +371,16 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scr
  <div class="note">Other links: the Declaration's idea that power comes from "the consent of the governed" became the Preamble's "<b>We the People</b>." Complaints about the king controlling judges led to judges serving for life (Article III), so no one can threaten their jobs.</div>
 </div></section>
 
+<!-- PRACTICE -->
+<section class="band" id="practice"><div class="wrap">
+ <h2>Four practice tests</h2>
+ <p>Each test has 7 questions: 4 multiple choice and 3 written answers, like a real 8th-grade unit test. Take one, check it, then try the next.</p>
+ <div class="row" id="ptTabs" role="tablist"></div>
+ <div class="quiz" id="ptBox" style="max-width:none"></div>
+</div></section>
+
 <!-- QUIZ -->
-<section class="band" id="quiz"><div class="wrap">
+<section class="band alt" id="quiz"><div class="wrap">
  <h2>Amendment quiz: all 27, random order</h2>
  <p>Every amendment appears once, shuffled. Pick a mode, answer, and see right away if you got it.</p>
  <div class="row">
@@ -381,7 +392,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scr
 </div></section>
 
 <!-- TEST -->
-<section class="band alt" id="test"><div class="wrap">
+<section class="band" id="test"><div class="wrap">
  <h2>Final practice test</h2>
  <p>Covers every section. Questions and answer choices come in a new random order each time. Answer them all, then press <b>Grade my test</b> to see your score, the right answers, and why.</p>
  <div class="row">
@@ -591,6 +602,78 @@ function grade(){
  $("#testScoreTop").scrollIntoView({block:"start"});
 }
 $("#tgrade").onclick=grade;$("#tnew").onclick=newTest;$("#tlen").onchange=newTest;
+/* Practice tests: 4 MC + 3 written each */
+const PT=[
+ {name:"Practice Test 1",mc:[
+  ["In 1786, farmers in western Massachusetts rose up because courts were taking their farms. Why couldn't Congress send a national army to stop them?",["The Articles gave Congress no power to tax, so it had no money to pay a national army","The President refused to send troops","The Supreme Court ruled that the army could not be used","The Constitution banned a national army"],"Under the Articles, Congress could only ask states for money. With no taxes it had no army, so Massachusetts had to use a militia paid for by merchants."],
+  ["Delaware was one of the smallest states. Which plan would its delegates most likely support at the Constitutional Convention, and why?",["The New Jersey Plan, because every state would get an equal vote","The Virginia Plan, because representation would be based on population","The Virginia Plan, because it got rid of Congress","The New Jersey Plan, because it created a king"],"Small states feared being outvoted, so they liked equal representation (one state, one vote)."],
+  ["A town passes a law saying every family must join and pay money to one official church. Which part of the Constitution does this break?",["The 1st Amendment's Establishment Clause","The 4th Amendment's warrant requirement","The 10th Amendment's reserved powers","Article VII"],"The 1st Amendment bars the government from setting up an official religion. Because of the 14th Amendment, this applies to states and towns too."],
+  ["Both houses of Congress approve an amendment by a 2/3 vote. Then 30 state legislatures ratify it. What happens?",["It does not become part of the Constitution, because 38 states (3/4) are needed","It becomes part of the Constitution, because a majority of states agreed","The President decides whether to sign it","The Supreme Court votes on it"],"Ratification needs 3/4 of the states: 38 of 50. Thirty is not enough."]],
+ wr:[
+  ["Explain TWO weaknesses of the Articles of Confederation, and how the Constitution fixed EACH one.",["Names a real weakness, like no power to tax, no power to regulate trade, no executive, no national courts, 1 vote per state, or 9/13 and 13/13 rules","Explains the Constitution's fix for the first weakness (e.g. Congress can tax, Article I, Section 8)","Names a second weakness","Explains the fix for the second (e.g. President in Article II, Supreme Court in Article III, Congress regulates trade)"],"One weakness was that Congress could not tax; it could only ask states for money, so it couldn't pay debts or an army. The Constitution fixed this in Article I, Section 8, which gives Congress the power to collect taxes. A second weakness was that there was no executive to enforce laws. The Constitution fixed this in Article II by creating a President who makes sure laws are faithfully carried out."],
+  ["Explain the Great Compromise. What was the problem, what did each side want, and what was the solution?",["Problem: how states would be represented in Congress","Large states wanted representation by population (Virginia Plan)","Small states wanted equal representation (New Jersey Plan)","Solution: two houses: House based on population, Senate with 2 per state (Roger Sherman)"],"Delegates disagreed about how states should be represented in Congress. Large states supported the Virginia Plan, which based representation on population. Small states supported the New Jersey Plan, where every state got an equal vote. Roger Sherman of Connecticut proposed the Great Compromise: a two-house Congress. The House of Representatives is based on population, and the Senate gives every state 2 senators."],
+  ["Compare the Federalists and Anti-Federalists. Who were they, what did they believe, and how was their disagreement settled?",["Federalists (Madison, Hamilton, Jay) wanted a stronger national government / supported the Constitution","Anti-Federalists (Patrick Henry, George Mason) feared too much national power and losing state power","Anti-Federalists' biggest complaint: no Bill of Rights","Settled when Federalists promised a Bill of Rights, ratified 1791"],"Federalists like James Madison, Alexander Hamilton and John Jay supported the Constitution. They argued the country needed a stronger national government and that checks and balances would stop abuse. Anti-Federalists like Patrick Henry and George Mason feared the national government would become too powerful, hurt the states, and threaten freedom, especially since there was no Bill of Rights. They compromised when the Federalists promised to add a Bill of Rights, which was ratified in 1791."]]},
+ {name:"Practice Test 2",mc:[
+  ["Which example BEST shows checks and balances?",["The Senate votes to reject the President's choice for the Supreme Court","The House passes a bill","The President gives the State of the Union speech","A state holds an election for governor"],"The Senate (legislative) is limiting a choice by the President (executive). One branch is checking another."],
+  ["Why did the Three-Fifths Compromise give Southern states more power?",["Counting enslaved people increased the South's population count, giving it more seats in the House","It gave the South more senators","It let the South choose the President","It ended the slave trade right away"],"Representation in the House was based on population, so counting 3/5 of enslaved people added seats (and electoral votes) for Southern states."],
+  ["A man is found NOT guilty of robbery. The prosecutor finds new evidence and wants to try him again for the same robbery. What does the Constitution say?",["He can't be tried again, because the 5th Amendment bans double jeopardy","He must be tried again, because of the 6th Amendment","The President decides","He can be tried again if the jury agrees"],"Double jeopardy, being tried twice for the same crime after a not-guilty verdict, is banned by the 5th Amendment."],
+  ["A state passes a law that directly conflicts with a federal law Congress passed under its constitutional powers. Which law wins, and why?",["The federal law, because of the Supremacy Clause in Article VI","The state law, because of the 10th Amendment","The state law, because states are older than the Constitution","Neither; the President picks one"],"Article VI makes the Constitution and federal laws the supreme law of the land."]],
+ wr:[
+  ["Describe Shays' Rebellion (who, where, why, and how it ended) and explain what it showed about the Articles of Confederation.",["Who/where: Daniel Shays and farmers in western Massachusetts, 1786–1787","Why: debt, high taxes, courts taking farms, debtors' prison","How it ended: state militia paid for by merchants (not a national army)","What it showed: national government too weak (no army, no taxes), led to the Constitutional Convention"],"In 1786–1787, Daniel Shays led farmers in western Massachusetts in a rebellion. They were in debt, faced high state taxes, and were losing their farms in court or going to debtors' prison, so they shut down courts and attacked the Springfield arsenal. The national government had no army and no money to stop them, so Massachusetts used a militia paid for by wealthy merchants. It showed the Articles were too weak to keep order, and helped lead to the Constitutional Convention in 1787."],
+  ["Describe both ways to PROPOSE an amendment and both ways to RATIFY one. Which ways are used most?",["Propose: 2/3 vote of both houses of Congress","Propose: national convention called by 2/3 of state legislatures (34)","Ratify: 3/4 of state legislatures (38) OR 3/4 of state conventions","Most used: Congress proposes + state legislatures ratify; conventions used only for the 21st; national convention never used"],"An amendment can be proposed by a 2/3 vote of both the House and the Senate, or by a national convention called when 2/3 of the state legislatures (34) ask for one. It can be ratified by 3/4 of the state legislatures (38) or by conventions in 3/4 of the states. All 27 amendments were proposed by Congress. Twenty-six were ratified by state legislatures. Only the 21st was ratified by state conventions, and a national convention has never been used."],
+  ["Choose TWO complaints from the Declaration of Independence and explain how the Constitution or Bill of Rights fixed each one.",["Names a real grievance (taxation without representation, no jury trials, quartering troops, searches of homes, king refusing to assent to laws)","Gives the correct fix with its Article or Amendment","Names a second grievance","Gives the correct fix for the second"],"The Declaration complained that the king quartered troops in colonists' homes. The 3rd Amendment fixed this by banning soldiers from being housed in homes in peacetime without the owner's consent. The Declaration also complained about taxation without representation. The Constitution fixed this by giving the power to tax only to Congress, which is elected by the people, and by requiring tax bills to start in the House of Representatives (Article I, Sections 7 and 8)."]]},
+ {name:"Practice Test 3",mc:[
+  ["Why did the writers of the Articles of Confederation give the country no President and a weak Congress?",["They feared a strong central government after fighting against a king","They wanted the national government to control the states","Britain forced them to","They planned to make George Washington king"],"After fighting King George III, Americans worried a strong central government would become a tyranny."],
+  ["Which statement correctly describes Article III?",["It creates the Supreme Court, and federal judges serve during good behavior (for life)","It creates Congress and lists its powers","It explains how to ratify the Constitution","It creates the office of President"],"Article III sets up the judicial branch. Judges serve 'during good behavior,' which usually means for life."],
+  ["Why were Anti-Federalists worried about the Necessary and Proper (Elastic) Clause?",["They feared it would let Congress claim almost unlimited power","They thought it made Congress too weak","They thought it gave too much power to the states","They thought it would get rid of the President"],"The clause lets Congress make laws 'necessary and proper' to carry out its powers. Anti-Federalists feared this could stretch to cover almost anything."],
+  ["Students wear black armbands to school to quietly protest a war, and the school suspends them. The Supreme Court said this protest was protected. Which amendment and case is this?",["1st Amendment, Tinker v. Des Moines","4th Amendment, Mapp v. Ohio","6th Amendment, Gideon v. Wainwright","5th Amendment, Miranda v. Arizona"],"In Tinker v. Des Moines (1969), the Court said students don't lose free speech rights 'at the schoolhouse gate.'"]],
+ wr:[
+  ["Compare the Virginia Plan and the New Jersey Plan. Give at least THREE differences.",["Authors: Madison/Randolph (Virginia) vs. William Paterson (New Jersey)","Congress: two houses (Virginia) vs. one house (New Jersey)","Representation: by population (Virginia) vs. equal per state (New Jersey)","Favored large states (Virginia) vs. small states (New Jersey); new government vs. fixing the Articles"],"The Virginia Plan, written by James Madison and presented by Edmund Randolph, called for a two-house Congress with representation based on population in both houses, which helped large states. The New Jersey Plan, by William Paterson, called for a one-house Congress where each state had one equal vote, which helped small states. The Virginia Plan wanted a whole new, strong national government, while the New Jersey Plan mostly wanted to improve the Articles."],
+  ["Explain what the 13th, 14th, and 15th Amendments did, and why they are called the Reconstruction (Civil War) Amendments.",["13th (1865): abolished slavery","14th (1868): citizenship for all born/naturalized in U.S., equal protection, due process","15th (1870): right to vote can't be denied because of race or color","Called Reconstruction amendments: passed after the Civil War to protect freed African Americans"],"The 13th Amendment (1865) ended slavery. The 14th Amendment (1868) made everyone born or naturalized in the U.S. a citizen and promised equal protection of the laws and due process. It also ended the Three-Fifths counting. The 15th Amendment (1870) said men could not be denied the vote because of race or color. They are called the Reconstruction Amendments because they were passed right after the Civil War to rebuild the nation and protect the rights of formerly enslaved people."],
+  ["Explain the 4th Amendment. What does it protect, what is needed for a warrant, and which complaint from colonial times does it answer?",["Protects against unreasonable searches and seizures of people, homes, papers, belongings","A warrant needs probable cause, sworn by oath","Warrant must describe the place to be searched and things to be seized","Answers colonial complaint about writs of assistance / officials entering homes without permission"],"The 4th Amendment protects people from unreasonable searches and seizures of their bodies, homes, papers and belongings. To get a warrant, police must show probable cause (a good reason to believe a crime happened) under oath, and the warrant must describe exactly where they'll search and what they're looking for. It answers the colonists' complaint about British officials using writs of assistance to search homes whenever they wanted."]]},
+ {name:"Practice Test 4",mc:[
+  ["What makes the 21st Amendment different from every other amendment?",["It repealed another amendment and is the only one ratified by state conventions","It was proposed by a national convention","It was signed by the President","It was the first amendment ever ratified"],"The 21st canceled Prohibition (the 18th) and is the only amendment ratified by state conventions."],
+  ["Why did Article VII say the Constitution would be ratified by special state CONVENTIONS instead of state legislatures?",["So delegates chosen by the people would decide, and state legislatures that would lose power couldn't easily block it","Because state legislatures didn't exist yet","Because the King required it","So the President could choose the delegates"],"Using conventions based the Constitution on the people ('We the People'), and went around state legislatures that might oppose giving up power."],
+  ["Under the Articles, New York taxed goods coming from New Jersey, and the states argued constantly. Which weakness does this show?",["Congress had no power to regulate trade between states","Congress had too much power over trade","The President taxed the states","The Supreme Court ordered the taxes"],"Without power to regulate interstate commerce, Congress couldn't stop states from taxing each other. Article I, Section 8 later fixed this."],
+  ["Which group of amendments ALL expanded voting rights?",["15th, 19th, 24th, 26th","1st, 2nd, 3rd, 4th","13th, 16th, 18th, 21st","9th, 10th, 11th, 12th"],"The 15th (race), 19th (women), 24th (no poll taxes), and 26th (age 18) all widened who can vote."]],
+ wr:[
+  ["Explain at least FOUR rights in the 6th Amendment, and why the founders thought they were important.",["Speedy and public trial","Impartial jury from the area where the crime happened","Be told the charges / confront (question) witnesses / call your own witnesses","Right to a lawyer; and why: colonists had been denied jury trials, held without trial, or shipped to England"],"The 6th Amendment gives a person accused of a crime the right to a speedy and public trial, an impartial jury from the area where the crime happened, to be told what the charges are, to confront and question witnesses, to call witnesses in their favor, and to have a lawyer. The founders thought these were important because under British rule colonists were sometimes denied jury trials, held for a long time, or sent to England for trial."],
+  ["Describe at least THREE powers of the President, and explain TWO ways Congress can check the President.",["Power examples: Commander in Chief, make treaties, appoint judges/officials, veto bills, grant pardons, enforce laws","At least three correct powers listed","Check 1: e.g. override a veto with 2/3 of both houses, or Senate rejects treaties/appointments","Check 2: e.g. impeachment (House charges, Senate tries), controls money, declares war"],"The President is Commander in Chief of the military, makes treaties, appoints judges and officials, can veto bills, and can grant pardons. Congress can check the President by overriding a veto with a 2/3 vote of both houses. The Senate can reject treaties (they need 2/3 approval) and appointments. The House can also impeach the President, and the Senate holds the trial to remove him from office."],
+  ["Explain the 9th and 10th Amendments, and how they answered Anti-Federalist fears.",["9th: rights not listed in the Constitution are still kept by the people","10th: powers not given to the national government (or denied to states) are reserved to the states or the people","Anti-Federalists feared the national government would take away unlisted rights / become too powerful","These amendments limit the national government and protect states (federalism)"],"The 9th Amendment says that just because a right isn't listed in the Constitution doesn't mean the people don't have it. The 10th Amendment says powers not given to the national government, and not forbidden to the states, belong to the states or the people. These answered Anti-Federalist fears that a strong national government would take away rights that weren't written down and swallow up the powers of the states."]]}
+];
+let pti=0;
+function store(k,v){try{v===undefined?0:localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}}
+function showPT(){
+ const t=PT[pti];
+ document.querySelectorAll(".ptab").forEach((b,i)=>b.setAttribute("aria-selected",i===pti));
+ const mc=t.mc.map(([q,o,e],i)=>{const opts=shuffle(o.map((x,j)=>({x,ok:j===0})));return{q,opts,e,ans:opts.findIndex(z=>z.ok)}});
+ t.cur=mc;
+ $("#ptBox").innerHTML=`<h3 style="margin-top:0">${t.name}</h3><p class="small">Part A: 4 multiple choice (1 point each). Part B: 3 written answers (up to 4 points each). Total 16 points.</p>
+ <h3>Part A · Multiple choice</h3>${mc.map((m,i)=>`<fieldset class="tq" id="pq${i}"><legend>${i+1}. ${m.q}</legend>${m.opts.map((o,j)=>`<label><input type="radio" name="p${i}" value="${j}"><span>${o.x}</span></label>`).join("")}<div class="tx"></div></fieldset>`).join("")}
+ <h3>Part B · Written answers</h3><p class="small">Write in complete sentences. When you check, compare your answer with the key points and tick each one you included. Your writing is saved in this browser.</p>
+ ${t.wr.map(([q],i)=>`<div class="tq" id="pw${i}"><label for="pwa${i}" style="padding:0;font-weight:700;min-height:0">${i+5}. ${q}</label><textarea id="pwa${i}" rows="6"></textarea><div class="tx"></div></div>`).join("")}
+ <div class="row"><button class="btn" type="button" id="ptCheck">Check my answers</button><button class="btn ghost" type="button" id="ptClear">Clear this test</button></div><div id="ptScore"></div>`;
+ t.wr.forEach((_,i)=>{const ta=$("#pwa"+i),k=`pt${pti}w${i}`;ta.value=store(k)||"";ta.oninput=()=>store(k,ta.value)});
+ $("#ptCheck").onclick=checkPT;
+ $("#ptClear").onclick=()=>{t.wr.forEach((_,i)=>store(`pt${pti}w${i}`,""));showPT()};
+}
+function ptTotal(){
+ const t=PT[pti];let mcs=0;t.cur.forEach((m,i)=>{const p=document.querySelector(`input[name=p${i}]:checked`);if(p&&+p.value===m.ans)mcs++});
+ const w=document.querySelectorAll("#ptBox .kp:checked").length;
+ $("#ptScore").innerHTML=`<div class="score"><b>${mcs+w} / 16</b>Multiple choice: ${mcs}/4 · Written (your self-check): ${w}/12</div>`;
+}
+function checkPT(){
+ const t=PT[pti];
+ t.cur.forEach((m,i)=>{const f=$("#pq"+i),pk=document.querySelector(`input[name=p${i}]:checked`),p=pk?+pk.value:-1,ok=p===m.ans;
+  f.className="tq "+(ok?"got":"miss");f.querySelectorAll("label").forEach((l,j)=>{l.classList.toggle("ans",j===m.ans);l.classList.toggle("pick",j===p&&!ok)});
+  f.querySelector(".tx").innerHTML=`<p class="exp"><b>${ok?"Correct.":p<0?"Not answered.":"Incorrect."}</b> Answer: ${m.opts[m.ans].x}. ${m.e}</p>`});
+ t.wr.forEach(([q,pts,model],i)=>{$("#pw"+i).querySelector(".tx").innerHTML=`<div class="exp"><b>Key points (tick each one your answer included):</b>${pts.map((p,j)=>`<label><input type="checkbox" class="kp"><span>${p}</span></label>`).join("")}<p style="margin:8px 0 0"><b>Model answer:</b> ${model}</p></div>`});
+ $("#ptBox").addEventListener("change",ptTotal);ptTotal();
+ $("#ptScore").scrollIntoView({block:"nearest"});
+}
+$("#ptTabs").innerHTML=PT.map((t,i)=>`<button type="button" class="btn ghost ptab" role="tab">${t.name}</button>`).join("");
+document.querySelectorAll(".ptab").forEach((b,i)=>b.onclick=()=>{pti=i;showPT()});
+showPT();
 newQuiz();newTest();
 }
 </script>
